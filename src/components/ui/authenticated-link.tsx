@@ -1,6 +1,6 @@
 'use client'
 
-import { useUser } from '@clerk/nextjs'
+import { useUser } from '@/contexts/auth-context'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 

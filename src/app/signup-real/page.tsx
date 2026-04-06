@@ -8,7 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Eye, EyeOff, Zap, UserPlus, Mail, Lock, User } from 'lucide-react'
 import Link from 'next/link'
-import { useUser } from '@clerk/nextjs'
+import { useUser } from '@/contexts/auth-context'
 import { localAuth } from '@/lib/local-auth'
 
 export default function RealSignupPage() {

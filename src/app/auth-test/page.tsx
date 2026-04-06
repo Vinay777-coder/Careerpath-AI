@@ -1,6 +1,6 @@
 'use client'
 
-import { useUser, useClerk } from '@clerk/nextjs'
+import { useUser, useClerk } from '@/contexts/auth-context'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 
@@ -43,7 +43,7 @@ export default function AuthTestPage() {
                   <h3 className="font-semibold text-green-800">User Information</h3>
                   <div className="mt-2 space-y-1 text-sm text-green-700">
                     <p><strong>ID:</strong> {user.id}</p>
-                    <p><strong>Email:</strong> {user.emailAddresses[0]?.emailAddress}</p>
+                    <p><strong>Email:</strong> {user.email}</p>
                     <p><strong>Name:</strong> {user.firstName} {user.lastName}</p>
                     <p><strong>First Name:</strong> {user.firstName}</p>
                     <p><strong>Last Name:</strong> {user.lastName}</p>

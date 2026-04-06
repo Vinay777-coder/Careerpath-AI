@@ -1,6 +1,6 @@
 'use client'
 
-import { useUser } from '@clerk/nextjs'
+import { useUser } from '@/contexts/auth-context'
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { Button } from '@/components/ui/button'
@@ -80,7 +80,7 @@ export default function ProfilePage() {
     try {
       const profileData = {
         clerk_user_id: user.id,
-        email: user.emailAddresses[0]?.emailAddress || '',
+        email: user.email || '',
         full_name: formData.full_name,
         job_title: formData.job_title,
         company: formData.company,
@@ -88,7 +88,7 @@ export default function ProfilePage() {
         bio: formData.bio,
         skills: formData.skills.split(',').map(s => s.trim()).filter(s => s),
         goals: formData.goals,
-        avatar_url: user.imageUrl
+        avatar_url: user.avatar || ''
       }
 
       if (profile) {
@@ -167,7 +167,7 @@ export default function ProfilePage() {
               </div>
               <div>
                 <label className="text-sm font-medium text-gray-700">Email</label>
-                <Input value={user.emailAddresses[0]?.emailAddress || ''} disabled className="mt-1" />
+                <Input value={user.email || ''} disabled className="mt-1" />
               </div>
               <div>
                 <label className="text-sm font-medium text-gray-700">First Name</label>
@@ -185,13 +185,13 @@ export default function ProfilePage() {
             <CardHeader>
               <CardTitle>Profile Picture</CardTitle>
               <CardDescription>
-                Managed through your Clerk account
+                Managed through your account
               </CardDescription>
             </CardHeader>
             <CardContent className="text-center">
-              {user.imageUrl ? (
+              {user.avatar ? (
                 <img
-                  src={user.imageUrl}
+                  src={user.avatar}
                   alt="Profile"
                   className="w-24 h-24 rounded-full mx-auto mb-4"
                 />
@@ -199,7 +199,7 @@ export default function ProfilePage() {
                 <User className="w-24 h-24 text-gray-400 mx-auto mb-4" />
               )}
               <p className="text-sm text-gray-600">
-                Update your profile picture in your Clerk account settings
+                Update your profile picture from your account profile
               </p>
             </CardContent>
           </Card>

@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { useUser } from '@clerk/nextjs'
+import { useUser } from '@/contexts/auth-context'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import { trackNoteCreation, trackTaskCreation } from '@/lib/database'
