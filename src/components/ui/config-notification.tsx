@@ -10,6 +10,14 @@ export function ConfigNotification() {
   const [isDismissed, setIsDismissed] = useState(false)
 
   useEffect(() => {
+    const isProduction = process.env.NODE_ENV === 'production'
+    const showInProduction = process.env.NEXT_PUBLIC_SHOW_CONFIG_NOTIFICATION === 'true'
+
+    // Keep this banner for local development unless explicitly enabled in production.
+    if (isProduction && !showInProduction) {
+      return
+    }
+
     // Check if Clerk is properly configured
     const clerkKey = typeof window !== 'undefined' ? 
       process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY : null
